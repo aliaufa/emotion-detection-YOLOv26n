@@ -2,6 +2,16 @@
 
 A real-time emotion detection system built with YOLOv8 and Streamlit. This project detects human emotions from images, videos, and live webcam feeds.
 
+## Live Demo
+
+Try the live demo: [Emotion Detection Demo](https://emotion-detection-demo-aliaufa.streamlit.app)
+
+## Demo Video
+
+https://github.com/user-attachments/assets/sample_video.mp4
+
+*Sample video demonstration of emotion detection in action*
+
 ## Features
 
 - Real-time emotion detection from webcam
@@ -22,6 +32,7 @@ emotion_detection/
 │   ├── image_infer.py                # Image inference
 │   ├── video_infer.py                # Video inference
 │   ├── requirements.txt              # Python dependencies
+│   ├── sample_video.mp4              # Demo video
 │   ├── model/                        # Trained models (download separately)
 │   ├── temp_images/                  # Temporary image storage
 │   └── temp_videos/                  # Temporary video storage
