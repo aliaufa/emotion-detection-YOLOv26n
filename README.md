@@ -21,25 +21,24 @@ emotion_detection/
 │   ├── camera_infer.py               # Webcam inference
 │   ├── image_infer.py                # Image inference
 │   ├── video_infer.py                # Video inference
-│   ├── model/                        # Trained models
-│   │   └── best.pt                   # Best YOLO model
+│   ├── requirements.txt              # Python dependencies
+│   ├── model/                        # Trained models (download separately)
 │   ├── temp_images/                  # Temporary image storage
 │   └── temp_videos/                  # Temporary video storage
-├── emotion-8/                         # Dataset
-│   ├── data.yaml                     # Dataset configuration
-│   ├── train/                        # Training images and labels
-│   ├── valid/                        # Validation images and labels
-│   └── test/                         # Test images and labels
 ├── exploratory_data_analysis.ipynb   # EDA notebook
 ├── test_yolo_training.ipynb          # Model training notebook
 ├── model_evaluation.ipynb            # Model evaluation notebook
 ├── inference.ipynb                   # Inference examples notebook
-├── model_eval_files/                 # Evaluation results
-│   ├── test_set_detailed_predictions.csv
-│   ├── test_set_per_class_metrics.csv
-│   └── annotated_predictions/
-└── runs/                             # Training and inference runs
+├── .env                              # Environment variables (create from template)
+├── .gitignore                        # Git ignore rules
+└── README.md                         # Project documentation
 ```
+
+**Note:** The following directories are excluded from version control:
+- `emotion-8/` - Dataset files (download using Roboflow API)
+- `model_eval_files/` - Evaluation results (generated during training)
+- `runs/` and `runs_2/` - Training run outputs (generated during training)
+- `inference_results/` - Inference outputs (generated during inference)
 
 ## Installation
 
@@ -63,10 +62,24 @@ python -m venv venv
 source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-3. Install dependencies:
+3. Install dependencies for the Streamlit app:
 ```bash
-pip install ultralytics streamlit opencv-python pillow numpy pandas matplotlib
+cd app_demo
+pip install -r requirements.txt
 ```
+
+Or install all dependencies manually:
+```bash
+pip install ultralytics streamlit opencv-python pillow numpy pandas matplotlib roboflow python-dotenv
+```
+
+4. Set up environment variables:
+   - Create a `.env` file in the project root
+   - Add your Roboflow API key: `ROBOFLOW_API_KEY=your_api_key_here`
+
+5. Download the dataset (optional, for training):
+   - Run the second cell in `test_yolo_training.ipynb` to download the dataset via Roboflow API
+   - Or manually place your dataset in the `emotion-8/` directory
 
 ## Usage
 
@@ -78,6 +91,8 @@ Navigate to the app directory and run:
 cd app_demo
 streamlit run streamlit_app.py
 ```
+
+**Note:** Ensure you have the trained model file (`best.pt`) in `app_demo/model/` directory before running the application.
 
 The application provides three inference modes:
 
@@ -124,12 +139,17 @@ Evaluation includes:
 
 ## Dataset
 
-The project uses the emotion-8 dataset with the following structure:
-- Training set: Located in `emotion-8/train/`
-- Validation set: Located in `emotion-8/valid/`
-- Test set: Located in `emotion-8/test/`
+The project uses the emotion-8 dataset from Roboflow. To obtain the dataset:
 
-Dataset configuration is defined in `emotion-8/data.yaml`.
+1. Set up your `.env` file with your Roboflow API key
+2. Run the dataset download cell in `test_yolo_training.ipynb`
+3. The dataset will be downloaded to `emotion-8/` directory with:
+   - Training set: `emotion-8/train/`
+   - Validation set: `emotion-8/valid/`
+   - Test set: `emotion-8/test/`
+   - Configuration: `emotion-8/data.yaml`
+
+**Note:** The dataset is not included in version control due to size.
 
 ## Model
 
@@ -141,11 +161,12 @@ Dataset configuration is defined in `emotion-8/data.yaml`.
 
 ## Performance
 
-Model evaluation metrics are available in:
-- `model_eval_files/test_set_per_class_metrics.csv`
-- `model_eval_files/test_set_detailed_predictions.csv`
+Model evaluation metrics are generated after running `model_evaluation.ipynb`:
+- Per-class metrics (precision, recall, F1-score)
+- Detailed predictions with confidence scores
+- Annotated test images
 
-Annotated predictions can be found in `model_eval_files/annotated_predictions/`.
+**Note:** Evaluation files are generated locally and not included in version control.
 
 ## Notebooks
 
@@ -165,6 +186,8 @@ Annotated predictions can be found in `model_eval_files/annotated_predictions/`.
 - numpy: Numerical operations
 - pandas: Data analysis
 - matplotlib: Visualization
+- roboflow: Dataset management
+- python-dotenv: Environment variable management
 
 ### Inference Configuration
 
@@ -195,10 +218,6 @@ For better performance:
 2. Reduce input resolution
 3. Adjust confidence threshold
 4. Close unnecessary applications
-
-## License
-
-Please refer to the license file for usage terms.
 
 ## Acknowledgments
 
